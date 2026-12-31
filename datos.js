@@ -80,6 +80,19 @@ const ESTILOS = [
     reglas: ['Comprar la fruta y verdura en cosecha', 'Cocinar granos una vez y usarlos dos', 'Las sobras van rápido a la nevera y se comen al día siguiente, bien calientes'] }
 ];
 
+/* ---------- Granos que se pueden quitar ----------
+   La arveja es un acompañante: la receta se queda sin ella (SIN_ARVEJA).
+   Los demás son el plato principal: la receta sale del menú. */
+const GRANOS = { lenteja: 'Lentejas', frijol: 'Fríjol', garbanzo: 'Garbanzo', arveja: 'Arveja' };
+const SIN_ARVEJA = {
+  arrozpollo: { v: 'Zanahoria y tomate', nina: 'Pollo desmechado.',
+    pasos: ['Sofríe pollo picado con cebolla, ajo y color.', 'Agrega arroz, zanahoria rallada y el doble de agua.', 'Tapa a fuego bajo 20 minutos.'] },
+  atunarroz: { v: 'Zanahoria y tomate', nina: 'Tomate sin cáscara.',
+    pasos: ['Cocina el arroz con zanahoria.', 'Escurre el atún y revuélvelo al final.', 'Sirve con tomate y limón.'] },
+  arrozhuevo: { v: 'Zanahoria y banano', nina: 'Banano en trocitos.',
+    pasos: ['Saltea la zanahoria rallada 5 minutos.', 'Agrega el arroz de ayer y caliéntalo hasta que bote vapor.', 'Abre un hueco, revuelve los huevos y mezcla. Banano al lado.'] }
+};
+
 /* Equilibrio de cada semana, contando almuerzos y comidas: [mínimo, máximo]. */
 const EQUILIBRIO = {
   casero:    { granos: [2, 5], pescado: [1, 3], atun: [0, 2], tilapia: [1, 2], res: [1, 3], huevo: [0, 3], pollo: [0, 5], rapida: [1, 1] },
