@@ -55,6 +55,10 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
       : p('M-27 3Q-30-13-14-17Q-3-27 10-19Q26-18 26-3Q31 11 16 16Q4 27-9 19Q-25 18-27 3Z', '#d8dcea') + p('M-26 1Q-29-13-14-18Q-3-27 10-20Q25-18 25-4Q29 9 15 14Q4 24-9 17Q-24 15-26 1Z', '#fff') + c(10.5, '#ed9e15') + c(9, '#ffc02e', -.6, -.8) + e(3, 1.8, '#ffe7a6', -3.4, -4),
     queso: () => cada([[-9, -8, -12], [10, -2, 14], [-5, 12, 6]], () => rr(20, 13, '#dccb95') + `<rect x="-10" y="-6.5" width="20" height="9" rx="3" fill="#fffbe9"/>`),
     arepa: () => c(27, '#d3a24c') + c(25, '#f8e2a7', -.6, -1) + cada([[-11, -9, 20], [8, -12, 60], [12, 6, 10], [-6, 11, 130], [0, -1, 40]], () => e(5.4, 3.2, '#c98d38')),
+    arepachoclo: () => c(27, '#c98a1c') + c(25, '#f6c945', -.6, -1) + cada([[-11, -9], [8, -12], [12, 6], [-6, 11], [0, -1]], () => c(3.4, '#d99a22')),
+    tortilla: () => c(29, '#d9b77a') + c(27, '#f6e3b4', -.5, -.8) + cada([[-12, -8], [9, -12], [13, 7], [-7, 12], [1, 0]], () => e(3.6, 2.6, '#cf9f5c')),
+    maiz: () => cada(MONTE, i => rr(7, 7, i % 3 ? '#ffd04a' : '#ffe388', 2.5)),
+    papafrancesa: () => palos('#f7c853', '#e0a42b', 6),
     pan: () => p('M-29 5Q-30-17 0-18Q30-17 29 5Q28 16 0 16Q-28 16-29 5Z', '#a8641f') + p('M-28 2Q-28-18 0-19Q28-18 28 2Q20 10 0 10Q-20 10-28 2Z', '#dd9a47') + l('M-13-10L-7 2M-1-12L5 1M11-10L16 0', '#fbe0b0', 3.4),
     arroz: () => p('M-29 5Q-31-13-14-20Q0-29 16-19Q32-9 28 8Q22 24 2 24Q-23 24-29 5Z', '#d6cfb8') + p('M-28 2Q-30-14-14-21Q0-29 16-20Q31-10 27 5Q20 19 2 19Q-22 19-28 2Z', '#fffdf4') + cada(MONTE.map((q, i) => [...q, i * 53]), () => e(4.2, 1.7, '#e0d8bf')),
     pasta: () => c(27, '#d99f2b') + [23, 17, 11, 5].map((r, i) => `<circle cx="${i % 2 ? 1.5 : -1}" cy="${i - 1}" r="${r}" fill="none" stroke="${i % 2 ? '#ffe08a' : '#f7c853'}" stroke-width="5"/>`).join(''),
@@ -88,7 +92,7 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
       s = loza(92, d.l) + `<circle r="70" fill="none" stroke="#00000010" stroke-width="5"/>` + reparte(ks.filter(k => k !== 'leche' && k !== 'yogur'), 1.05);
     } else if (f === 'encima') {
       const base = har[0], y = [...ver, ...prot];
-      s = loza(92) + `<g transform="scale(2.5)">${base === 'pan' ? c(27, '#a8641f') + c(25.4, '#e2a653', -.4, -.8) + c(22, '#fbe6bd') : COSA.arepa()}</g>` + reparte(y, .95);
+      s = loza(92) + `<g transform="scale(2.5)">${base === 'pan' ? c(27, '#a8641f') + c(25.4, '#e2a653', -.4, -.8) + c(22, '#fbe6bd') : COSA[base || 'arepa']()}</g>` + reparte(y, .95);
     } else if (f === 'revuelto') {
       s = loza(92) + `<g transform="scale(2.3)">${COSA[har[0]]()}</g>` + reparte([...prot, ...ver], .78);
     } else {
