@@ -1,0 +1,30 @@
+/* Colores de la app. Para cambiar un color se edita aquí, en claro y en oscuro.
+   fondo página, banda franja suave, tarjeta caja sobre la franja, sup botones y casillas,
+   campo color grande de la casa (amarillo de día, azul de noche) */
+:root{
+  color-scheme:light;
+  --fondo:#fff;--banda:#f5f6f8;--tarjeta:#fff;--ventana:#fff;
+  --sup:#f2f3f6;--sup2:#e5e8ee;
+  --tinta:#15171d;--gris:#5a6170;--linea:#e5e7ed;--borde:#858d9e;
+  --fuerte:#15171d;--sobre:#fff;
+  --campo:#ffcd42;--campo-tinta:#1b1708;--campo-gris:#574508;--campo-sup:#ffe396;--campo-sup2:#fff0c4;
+  --maiz:#ffc629;--maiz-suave:#fff5d6;
+  --hoja:#1f7a3d;--sobre-hoja:#fff;--tomate:#b3301d;
+  --loza:#1d4ea3;--figura:#1d4ea3;--foco:#2563eb;
+  --sombra:0 12px 40px #15171d24;--velo:#15171d80;
+}
+@media screen{
+  :root[data-theme=oscuro]{
+    color-scheme:dark;
+    --fondo:#0e1116;--banda:#151920;--tarjeta:#1f252f;--ventana:#161a22;
+    --sup:#1c212a;--sup2:#2b323e;
+    --tinta:#f2f4f8;--gris:#a5aebe;--linea:#272d38;--borde:#717b8e;
+    --fuerte:#f2f4f8;--sobre:#15171d;
+    --campo:#182a5c;--campo-tinta:#f4f6fc;--campo-gris:#bccaf0;--campo-sup:#26397380;--campo-sup2:#324890;
+    --maiz-suave:#2b2615;
+    --hoja:#5fc981;--sobre-hoja:#06210f;--tomate:#ff9583;
+    --loza:#5383e6;--figura:#8fb0ff;--foco:#8fb4ff;
+    --sombra:0 12px 40px #000000a0;--velo:#000000a8;
+  }
+  :root[data-theme=oscuro] dialog{--sup:#222833}
+}

@@ -114,7 +114,7 @@ function compras() {
 }
 
 /* ---------- Estado de la pantalla ---------- */
-let V = { pag: 'hoy', fecha: hoy(), m: momento(), sem: 0, q: '', fm: '', fb: '', rapido: false, ya: false, antes: false, paso: null, parte: 'plan', siente: null, suave: null };
+let V = { pag: 'hoy', fecha: hoy(), m: momento(), sem: 0, q: '', fm: '', fb: '', rapido: false, ya: false, antes: false, tab: 'ing', paso: null, parte: 'plan', siente: null, suave: null };
 let D = null; /* plato abierto en la ventana: { r, f, m, paso } */
 
 /* ---------- Piezas ---------- */
@@ -209,31 +209,39 @@ const G = {
 /* Rutina guiada: dos vueltas a los cinco ejercicios, uno por pantalla */
 function verEjercicio() {
   const n = FUERZA.length, i = D.paso % n, [a, b, c] = FUERZA[i], fin = D.paso === n * 2 - 1;
-  abrir(a, `<div class="paso ejercicio"><p>Vuelta ${D.paso < n ? 1 : 2} de 2, ejercicio ${i + 1} de ${n}</p>${figura(i, D.suave)}<p class="gigante">${D.suave ? c : b}</p><p>${a === 'Plancha' ? 'Cuenta hasta 20 respirando normal.' : 'De 8 a 12 veces, sin afán. Descansa y sigue.'}</p></div>`,
+  abrir(a, `<div class="paso ejercicio">${avanza(D.paso, n * 2)}<p>Vuelta ${D.paso < n ? 1 : 2} de 2, ejercicio ${i + 1} de ${n}</p>${figura(i, D.suave)}<p class="gigante">${D.suave ? c : b}</p><p>${a === 'Plancha' ? 'Cuenta hasta 20 respirando normal.' : 'De 8 a 12 veces, sin afán. Descansa y sigue.'}</p></div>`,
     `<button data-a="eje" data-v="-1" ${D.paso ? '' : 'disabled'}>Atrás</button><button class="pri" data-a="eje" data-v="1">${fin ? 'Terminé' : 'Siguiente'}</button>`, 'cocina');
 }
 
 /* ---------- Pantallas ---------- */
+let servido = '', pintada = ''; /* plato y pantalla que ya están a la vista */
 const P = {
   hoy() {
     const menu = menuDe(V.fecha), r = menu[V.m], man = menuDe(mas(V.fecha, 1)), esHoy = +V.fecha === +hoy(), fue = V.fecha < hoy();
     const antes = Object.keys(man).filter(m => man[m].antes).map(m => `<li><b>${man[m].nombre}</b> ${man[m].antes}</li>`);
     const ay = V.m === 'd', d = nDia(V.fecha), laboral = d < 5;
     if (d === 6 || d < 4) for (const p of FAMILIA) if (p.lleva) antes.unshift(`<li><b>Almuerzo de ${baja(p.nombre)}</b> Aparta una porción de ${paraLlevar(menu).nombre.toLowerCase()} antes de servir y guárdala en la nevera antes de una hora.${d === 6 ? ' Hoy cocina una porción de más.' : ''}</li>`);
-    return `<section class="mesa"><div class="hoy">
-        <div class="cuando"><button class="redondo" data-a="dia" data-v="-1" aria-label="Día anterior">${icono('izq')}</button><span>${esHoy ? 'Hoy, ' : ''}${fechaTexto(V.fecha)}</span><button class="redondo" data-a="dia" data-v="1" aria-label="Día siguiente">${icono('der')}</button>${esHoy ? '' : '<button class="claro" data-a="volver">Volver a hoy</button>'}</div>
-        <div class="elige">${seg('m', COMIDAS, V.m)}</div>
-        <div class="foto">${dib(r, { clase: 'grande', titulo: r.nombre })}</div>
+    const lun = lunes(V.fecha), nuevo = r.id !== servido; servido = r.id;
+    return `<section class="hoy">
+        <div class="tope">
+          <div class="cuando"><p><b>${esHoy ? 'Hoy' : DIAS[d]}</b><small>${esHoy ? fechaTexto(V.fecha) : `${V.fecha.getDate()} de ${MESES[V.fecha.getMonth()]}`}</small></p>${esHoy ? '' : '<button class="volver" data-a="volver" aria-label="Volver a hoy">Hoy</button>'}<button class="redondo" data-a="dia" data-v="-1" aria-label="Día anterior">${icono('izq')}</button><button class="redondo" data-a="dia" data-v="1" aria-label="Día siguiente">${icono('der')}</button></div>
+          <div class="dias" role="group" aria-label="Día de la semana">${DIAS.map((t, i) => { const f = mas(lun, i); return `<button data-a="fecha" data-v="${i}" aria-pressed="${i === d}" aria-label="${fechaTexto(f)}${+f === +hoy() ? ', hoy' : ''}" class="${+f === +hoy() ? 'es' : ''}"><small>${t[0]}</small>${f.getDate()}</button>`; }).join('')}</div>
+          ${seg('m', COMIDAS, V.m)}
+        </div>
+        <div class="foto">${dib(r, { clase: 'grande' + (nuevo ? ' entra' : ''), titulo: r.nombre })}</div>
         <div class="texto"><h1 tabindex="-1">${r.nombre}</h1><p class="tiempo">${icono('reloj')} ${r.min} minutos</p>
-          ${reparte(r)}
-          <div class="fila"><button class="pri" data-a="cocinar">${icono('recetas')} Cocinar</button>${fue ? '' : `<button class="claro" data-a="cambiar">${icono('cambio')} Cambiar plato</button>`}</div></div>
-      </div></section>
-      ${S.inicio && esHoy ? `<section class="meta-hoy"><p><b>Esta semana.</b> ${PASOS_GUIA[pasoGuia()].t}</p><div class="fila"><button data-a="logro" data-v="${d}" aria-pressed="${!!(S.dias[semanaHoy()] || [])[d]}">${(S.dias[semanaHoy()] || [])[d] ? icono('si') + ' Hoy lo hicimos' : 'Hoy lo hicimos'}</button><button class="enlace" data-a="ir" data-v="guia">Ver ideas</button></div></section>` : ''}
+          <div class="fila"><button class="pri" data-a="cocinar">${icono('recetas')} Cocinar</button>${fue ? '' : `<button data-a="cambiar">${icono('cambio')} Cambiar plato</button>`}</div>
+          ${reparte(r)}</div>
+      </section>
+      <div class="avisos">
+      ${S.inicio && esHoy ? `<section class="meta-hoy"><small>Esta semana</small><h2>${PASOS_GUIA[pasoGuia()].t}</h2><div class="fila"><button data-a="logro" data-v="${d}" aria-pressed="${!!(S.dias[semanaHoy()] || [])[d]}">${(S.dias[semanaHoy()] || [])[d] ? icono('si') + ' Hoy lo hicimos' : 'Hoy lo hicimos'}</button><button class="enlace" data-a="ir" data-v="guia">Ver ideas</button></div></section>` : ''}
       ${antes.length && !fue ? `<section class="manana"><h2>${esHoy ? 'Deja listo para mañana' : 'Para dejar listo ese día'}</h2><ul>${antes.join('')}</ul></section>` : ''}
-      <section class="band detalle">
-        <div><h2>Ingredientes</h2>${ingHtml(r, V.m)}<p class="nota">Aproximado para ${comen(V.m).length} personas. Sal, ajo, cebolla larga y aceite, los de la casa.</p></div>
-        <div><h2>Cómo se hace</h2>${pasosHtml(r)}${ninaHtml(r)}</div>
-        <div><h2>${ay ? 'Quiénes desayunan' : 'Cuánto servir'}</h2><ul class="gente">${FAMILIA.map(p => {
+      </div>
+      <section class="band detalle" data-tab="${V.tab}">
+        ${seg('tab', { ing: 'Ingredientes', pasos: 'Preparar', gente: ay ? 'Quiénes' : 'Servir' }, V.tab)}
+        <div data-p="ing"><h2>Ingredientes</h2>${ingHtml(r, V.m)}<p class="nota">Aproximado para ${comen(V.m).length} personas. Sal, ajo, cebolla larga y aceite, los de la casa.</p></div>
+        <div data-p="pasos"><h2>Cómo se hace</h2>${pasosHtml(r)}${ninaHtml(r)}</div>
+        <div data-p="gente"><h2>${ay ? 'Quiénes desayunan' : 'Cuánto servir'}</h2><ul class="gente">${FAMILIA.map(p => {
           const no = ay && p.ayuno && S.ayuno[p.id];
           return `<li class="${no ? 'salta' : ''}"><span class="edad">${p.edad}</span><span>${p.nombre}<small>${no ? 'Empieza en el almuerzo' : (p.lleva && laboral && V.m === 'a' ? 'Lleva la porción de ayer' : p.porcion < 1 ? 'Unas cucharadas' : p.proteina ? 'Plato normal, más proteína' : 'Plato normal') + (p.ayuno && poca() ? ', poca harina' : '')}</small></span>${ay ? (p.ayuno ? llaveAyuno(p) : '<small>Siempre</small>') : ''}</li>`;
         }).join('')}</ul>${ay ? `<p class="nota">Apaga a quien haga ayuno; queda guardado para todos los días. ${AVISO_AYUNO}</p>` : ''}</div>
@@ -242,20 +250,20 @@ const P = {
 
   semana() {
     const lun = mas(lunes(hoy()), V.sem * 7), menu = menuSemana(lun), fueron = V.sem ? 0 : nDia(hoy());
-    return `<section class="band cabeza"><div><h1 tabindex="-1">${V.sem ? 'Próxima semana' : 'Esta semana'}</h1><p>Del ${fechaTexto(lun)} al ${fechaTexto(mas(lun, 6))}. <button class="enlace no-print" data-a="ir" data-v="familia">Estilo: ${estilo().nombre.toLowerCase()}</button></p></div>
-      <div class="fila no-print">${seg('sem', { 0: 'Esta', 1: 'Próxima' }, V.sem)}<button data-a="otra">${icono('cambio')} ${V.sem ? 'Armar otro menú' : 'Cambiar los días que faltan'}</button><button data-a="imprimir">Imprimir</button></div></section>
-      <section class="band sin">${fueron ? `<button class="ver-antes no-print" data-a="antes" aria-expanded="${V.antes}">${V.antes ? 'Ocultar' : 'Ver'} los días que ya pasaron</button>` : ''}<div class="semana ${V.antes ? 'todos' : ''}">${menu.map((dia, i) => {
+    return `<section class="band cabeza"><div><h1 tabindex="-1">${V.sem ? 'Próxima semana' : 'Esta semana'}</h1><p>Del ${lun.getDate()} de ${MESES[lun.getMonth()]} al ${mas(lun, 6).getDate()} de ${MESES[mas(lun, 6).getMonth()]}</p></div>
+      <div class="acciones no-print">${seg('sem', { 0: 'Esta', 1: 'Próxima' }, V.sem)}<button data-a="otra">${icono('cambio')} ${V.sem ? 'Armar otro menú' : 'Cambiar los días que faltan'}</button><button data-a="imprimir" aria-label="Imprimir">${icono('imprimir')}</button></div></section>
+      <section class="band sin">${fueron ? `<button class="enlace ver-antes no-print" data-a="antes" aria-expanded="${V.antes}">${V.antes ? 'Ocultar' : 'Ver'} los días que ya pasaron</button>` : ''}<div class="semana ${V.antes ? 'todos' : ''}">${menu.map((dia, i) => {
         const f = mas(lun, i), es = +f === +hoy();
-        return `<section class="dia ${es ? 'es' : f < hoy() ? 'fue' : ''}"><h2>${es ? 'Hoy, ' : ''}${es ? DIAS[i].toLowerCase() : DIAS[i]} ${f.getDate()}</h2>${Object.keys(COMIDAS).map(m => `<button data-a="ver" data-v="${V.sem * 7 + i}|${m}">${dib(dia[m])}<span><small>${COMIDAS[m]}</small>${dia[m].nombre}</span></button>`).join('')}</section>`;
-      }).join('')}</div></section>`;
+        return `<section class="dia ${es ? 'es' : f < hoy() ? 'fue' : ''}"><h2 aria-label="${es ? 'Hoy, ' : ''}${fechaTexto(f)}"><small>${es ? 'Hoy' : DIAS[i].slice(0, 3)}</small><b>${f.getDate()}</b></h2><div class="comidas">${Object.keys(COMIDAS).map(m => `<button data-a="ver" data-v="${V.sem * 7 + i}|${m}">${dib(dia[m])}<span><small>${COMIDAS[m]}</small>${dia[m].nombre}</span></button>`).join('')}</div></section>`;
+      }).join('')}</div><p class="nota no-print">Estilo: ${estilo().nombre.toLowerCase()}. <button class="enlace" data-a="ir" data-v="familia">Cambiar estilo</button></p></section>`;
   },
 
   mercado() {
     const { faltan, listos, desde } = compras(), n = faltan.length, tot = n + listos.length;
     const fila = (o, si) => `<label><input type="checkbox" id="p-${o.x}" data-p="${o.x}" ${si ? 'checked' : ''}><span>${PRODUCTOS[o.x][0]}</span><b>${o.mas ? 'faltan ' : ''}${medida(o.x, o.q, true)}</b></label>`;
     return `<section class="band cabeza"><div><h1 tabindex="-1">${n ? (n === 1 ? 'Falta 1 producto' : `Faltan ${n} productos`) : 'Mercado completo'}</h1><p>${desde}. En libras de 500 gramos.</p></div>
-      <div class="fila">${seg('sem', { 0: 'Esta', 1: 'Próxima' }, V.sem)}<button class="pri" data-a="copiar" ${n ? '' : 'disabled'}>Copiar lista</button></div></section>
-      <div class="avance"><div><span>${listos.length} de ${tot}</span><progress max="${tot}" value="${listos.length}" aria-label="Productos comprados"></progress></div></div>
+      <div class="acciones">${seg('sem', { 0: 'Esta semana', 1: 'Próxima' }, V.sem)}</div></section>
+      <div class="avance"><div><span>${listos.length} de ${tot}</span><progress max="${tot}" value="${listos.length}" aria-label="Productos comprados"></progress><button data-a="copiar" ${n ? '' : 'disabled'}>${icono('copiar')} Copiar</button></div></div>
       <section class="band sin"><div class="pasillos">${PASILLOS.map(([id, t]) => { const xs = faltan.filter(o => PRODUCTOS[o.x][2] === id); return xs.length ? `<section><h2>${t}</h2>${xs.map(o => fila(o)).join('')}</section>` : ''; }).join('')}
       <section class="revisar"><h2>Revisar que haya en casa</h2><p>${BASICOS.join(', ')}.</p><p class="nota">La leche, el banano y la mandarina incluyen lo que comen los niños entre comidas.</p></section></div>
       ${listos.length ? `<details class="ya" ${V.ya ? 'open' : ''}><summary>Ya está (${listos.length})</summary><div class="pasillos">${listos.map(o => fila(o, true)).join('')}</div></details>` : ''}</section>`;
@@ -264,7 +272,9 @@ const P = {
   recetas() {
     const bases = { huevo: 'Huevo', pollo: 'Pollo', res: 'Res', cerdo: 'Cerdo', pescado: 'Pescado y atún', granos: 'Granos', queso: 'Queso y lácteos' };
     const chip = (a, v, t, on) => `<button data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-    return `<section class="band cabeza una"><h1 tabindex="-1">¿Qué hay en la nevera?</h1><input type="search" id="q" aria-label="Buscar por plato o ingrediente" placeholder="Papa, atún, arepa…">
+    return `<section class="band cabeza corta"><h1 tabindex="-1">¿Qué hay en la nevera?</h1></section>
+      <div class="buscar"><label>${icono('buscar')}<input type="search" id="q" enterkeyhint="search" autocomplete="off" aria-label="Buscar por plato o ingrediente" placeholder="Papa, atún, arepa…"></label></div>
+      <section class="filtros" aria-label="Filtros">
       <div class="chips">${Object.entries(COMIDAS).map(([k, t]) => chip('fm', k, t, V.fm === k)).join('')}${chip('rapido', '', '15 minutos o menos', V.rapido)}</div>
       <div class="chips">${Object.entries(bases).map(([k, t]) => chip('fb', k, t, V.fb === k)).join('')}</div></section>
       <section class="band sin" id="res">${resultados()}</section>`;
@@ -272,16 +282,17 @@ const P = {
 
   guia() {
     const q = FAMILIA.find(p => p.id === S.quien) || FAMILIA[0];
-    return `<section class="band cabeza una"><h1 tabindex="-1">Comer mejor sin quedar con hambre</h1><p>Un cambio por semana, entre todos. Sin contar calorías ni prohibir nada.</p>
-      <div class="chips partes" role="group" aria-label="Partes de la guía">${Object.entries(PARTES).map(([k, t]) => `<button data-a="parte" data-v="${k}" aria-pressed="${k === V.parte}">${t}</button>`).join('')}</div></section>
+    return `<section class="band cabeza corta"><h1 tabindex="-1">Comer mejor sin quedar con hambre</h1><p>Un cambio por semana, entre todos. Sin contar calorías ni prohibir nada.</p></section>
+      <div class="pestanas" role="group" aria-label="Partes de la guía">${Object.entries(PARTES).map(([k, t]) => `<button data-a="parte" data-v="${k}" aria-pressed="${k === V.parte}">${t}</button>`).join('')}</div>
       <div id="parte">${G[V.parte](q, GUIA[q.id])}</div>`;
   },
 
   familia() {
     const e = estilo(), n = pasoGuia();
-    return `<section class="band cabeza una"><h1 tabindex="-1">Cómo queremos comer</h1><p>Elijan un estilo. El menú y el mercado cambian solos desde mañana.</p>
-      <div class="estilos">${ESTILOS.map(x => `<button data-a="estilo" data-v="${x.id}" aria-pressed="${x === e}">${platoSimple(x.harina < 1, 76)}<span><b>${x.nombre}</b>${x.resumen}</span></button>`).join('')}</div>
-      <div class="dos"><div><h2>Las reglas</h2><ul class="reglas">${e.reglas.map(x => `<li>${icono('si')}${x}</li>`).join('')}</ul></div>
+    return `<section class="band cabeza corta"><h1 tabindex="-1">Cómo queremos comer</h1><p>Elijan un estilo. El menú y el mercado cambian solos desde mañana.</p></section>
+      <section class="band sin">
+      <div class="estilos">${ESTILOS.map(x => `<button data-a="estilo" data-v="${x.id}" aria-pressed="${x === e}">${platoSimple(x.harina < 1, 76)}<span><b>${x.nombre}</b>${x.resumen}</span>${icono('si')}</button>`).join('')}</div>
+      <div class="dos"><div><h2>Las reglas</h2><ul class="reglas">${e.reglas.map(x => `<li>${icono('si')}<span>${x}</span></li>`).join('')}</ul></div>
       <div class="reto"><h2>El cambio de esta semana</h2><h3>${PASOS_GUIA[n].t}</h3><p>${PASOS_GUIA[n].que}</p><button class="enlace" data-a="ir" data-v="guia">Ver la guía</button></div></div></section>
       <section class="band suave"><h2 class="gran">Una olla, siete platos</h2><p>Se cocina lo mismo para todos. Cambia cuánto se sirve y cómo se corta.</p>
       <div class="familia">${FAMILIA.map(p => `<article><div class="quien"><span class="tam">${platoSimple(p.ayuno && poca(), Math.round(92 * Math.sqrt(p.porcion)))}</span><div><h3>${p.nombre}</h3><small>${p.grupo}</small></div></div><p>${p.plato}</p>
@@ -306,6 +317,7 @@ function resultados() {
 /* ---------- Ventana ---------- */
 const dlg = $('#dlg');
 let vela = null;
+const avanza = (i, n) => `<div class="avanza" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i class="${k <= i ? 'ya' : ''}"></i>`).join('')}</div>`;
 const pantallaViva = async () => { try { vela = await navigator.wakeLock.request('screen'); } catch (e) { /* no disponible */ } };
 function abrir(titulo, cuerpo, pie = '', clase = '') {
   dlg.className = clase;
@@ -323,8 +335,13 @@ function verPlato() {
 }
 function verPaso() {
   const { r, m, paso } = D, fin = paso === r.pasos.length - 1;
-  abrir(r.nombre, `<div class="paso"><p>Paso ${paso + 1} de ${r.pasos.length}</p><p class="gigante">${r.pasos[paso]}</p>${fin ? ninaHtml(r) : ''}</div><details><summary>Ingredientes</summary>${ingHtml(r, m)}</details>`,
+  abrir(r.nombre, `<div class="paso">${avanza(paso, r.pasos.length)}<p>Paso ${paso + 1} de ${r.pasos.length}</p><p class="gigante">${r.pasos[paso]}</p>${fin ? ninaHtml(r) : ''}</div><details><summary>Ingredientes</summary>${ingHtml(r, m)}</details>`,
     `<button data-a="paso" data-v="-1" ${paso ? '' : 'disabled'}>Atrás</button><button class="pri" data-a="paso" data-v="1">${fin ? 'Listo, a comer' : 'Siguiente'}</button>`, 'cocina');
+}
+
+const TEMAS = { auto: ['Automático', 'Igual que el celular o computador'], claro: ['Claro', 'Fondo blanco'], oscuro: ['Oscuro', 'Descansa la vista de noche'] };
+function verTema() {
+  abrir('Apariencia', Object.entries(TEMAS).map(([k, [t, x]]) => `<button class="opcion" data-a="ponTema" data-v="${k}" aria-pressed="${k === TEMA.actual()}">${icono(k)}<span><b>${t}</b><small>${x}</small></span>${icono('si')}</button>`).join(''));
 }
 
 /* ---------- Avisos y deshacer ---------- */
@@ -349,6 +366,10 @@ const A = {
   ir(v) { V.pag = v; V.paso = V.siente = null; if (v === 'hoy') { V.fecha = hoy(); V.m = momento(); } navegar(); },
   m(v) { V.m = v; pintar(); },
   dia(v) { V.fecha = mas(V.fecha, +v); pintar(); },
+  fecha(v) { V.fecha = mas(lunes(V.fecha), +v); pintar(); },
+  tab(v) { V.tab = v; const x = $('.detalle'); x.dataset.tab = v; x.querySelectorAll('[data-a=tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); },
+  tema() { verTema(); },
+  ponTema(v) { TEMA.poner(v); pintar(); verTema(); $(`.opcion[data-v=${v}]`).focus(); },
   volver() { V.fecha = hoy(); V.m = momento(); pintar(); },
   sem(v) { V.sem = +v; pintar(); },
   antes() { V.antes = !V.antes; pintar(); },
@@ -417,9 +438,18 @@ const A = {
 function pintar() {
   const foco = document.activeElement && document.activeElement.dataset, a = foco && foco.a, v = foco && foco.v;
   $('#nav').innerHTML = Object.entries(PAGINAS).map(([k, t]) => `<button data-a="ir" data-v="${k}" ${k === V.pag ? 'aria-current="page"' : ''}>${icono(k)}<span>${t}</span></button>`).join('');
-  const corre = [...document.querySelectorAll('.chips')].map(x => x.scrollLeft);
+  $('#extra').innerHTML = `<button class="casa" data-a="ir" data-v="familia" ${V.pag === 'familia' ? 'aria-current="page"' : ''}>${icono('familia')}Familia</button><button class="redondo" data-a="tema" aria-label="Apariencia: claro u oscuro">${icono(TEMA.actual())}</button>`;
+  const DESLIZAN = '.chips,.pestanas', misma = pintada === V.pag, corre = misma ? [...document.querySelectorAll(DESLIZAN)].map(x => x.scrollLeft) : [];
+  pintada = V.pag; document.body.className = 'pag-' + V.pag;
   $('#main').innerHTML = P[V.pag]();
-  document.querySelectorAll('.chips').forEach((x, i) => { x.scrollLeft = corre[i] || 0; });
+  /* Las filas que se deslizan vuelven a donde estaban y dejan a la vista lo elegido */
+  document.querySelectorAll(DESLIZAN).forEach((x, i) => {
+    x.scrollLeft = corre[i] || 0;
+    const el = x.querySelector('[aria-pressed=true]'); if (!el) return;
+    const c = x.getBoundingClientRect(), b = el.getBoundingClientRect();
+    if (b.left < c.left + 20) x.scrollLeft += b.left - c.left - 40; else if (b.right > c.right - 20) x.scrollLeft += b.right - c.right + 40;
+  });
+  TEMA.barra();
   document.title = `${PAGINAS[V.pag]} · Comemos en casa`;
   if (V.pag === 'recetas') { $('#q').value = V.q; $('#q').oninput = e => { V.q = e.target.value; $('#res').innerHTML = resultados(); }; }
   const ya = $('.ya'); if (ya) ya.ontoggle = () => { V.ya = ya.open; };

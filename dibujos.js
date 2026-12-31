@@ -65,7 +65,7 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
   };
   const FRUTA = ['banano', 'papaya', 'mandarina', 'mango'], PROT = ['contramuslo', 'muslos', 'res', 'molida', 'cerdo', 'tilapia', 'huevo', 'queso', 'lenteja', 'frijol', 'garbanzo', 'atun'];
   const en = (k, x, y, s, h) => `<g transform="translate(${x} ${y}) scale(${s})">${COSA[k](h)}</g>`;
-  const loza = (r, fondo = '#f1f4fb') => e(r + .5, r, '#0c1c4218', 3, 5) + c(r, '#1d4ea3') + c(r * .945, '#fff') + c(r * .8, fondo);
+  const loza = (r, fondo = '#f1f4fb') => e(r + .5, r, '#0c1c4218', 3, 5) + c(r, 'var(--loza)') + c(r * .945, '#fff') + c(r * .8, fondo);
   const RANURAS = { 1: [[0, 0]], 2: [[-22, -12], [22, 14]], 3: [[-24, -20], [26, -12], [-2, 27]], 4: [[-26, -22], [25, -24], [-25, 24], [27, 22]], 5: [[-30, -18], [4, -32], [32, -4], [-18, 26], [18, 30]], 6: [[-30, -22], [4, -34], [33, -12], [-30, 18], [2, 6], [22, 30]] };
 
   function ilustrar(r, { poca, clase = '', titulo, solo, huevo } = {}) {
@@ -136,7 +136,7 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
   ];
   const figura = (i, suave) => {
     const [h, cuerpo, brazo, obj] = POSES[i][suave && POSES[i][1] ? 1 : 0];
-    return `<svg class="figura" viewBox="0 0 200 140" aria-hidden="true"><path d="M14 134H186" stroke="#c9d5ee" stroke-width="4" stroke-linecap="round"/>${obj || ''}<path d="${cuerpo}" fill="none" stroke="#1d4ea3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${h[0]}" cy="${h[1]}" r="13" fill="#b9774a"/><path d="${brazo}" fill="none" stroke="#b9774a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return `<svg class="figura" viewBox="0 0 200 140" aria-hidden="true"><path d="M14 134H186" stroke="var(--borde)" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>${obj || ''}<path d="${cuerpo}" fill="none" stroke="var(--figura)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${h[0]}" cy="${h[1]}" r="13" fill="#b9774a"/><path d="${brazo}" fill="none" stroke="#b9774a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   };
 
   /* Plato sencillo: mitad verdura, proteína y harina */
@@ -153,6 +153,10 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
     recetas: '<path d="M5 11h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2.500 13H5M19 13h2.500M9 7c0-2 1.500-2 1.500-4M13.500 7c0-2 1.500-2 1.500-4"/>',
     guia: '<path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/>',
     familia: '<circle cx="8.500" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.500-6 6-6s6 2 6 6M15.500 5a3.200 3.200 0 0 1 0 6.200M17.500 14.500c2.500.6 4 2.500 4 5.500"/>',
+    buscar: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>', copiar: '<rect x="8.500" y="8.500" width="11.500" height="11.500" rx="3"/><path d="M15.500 5.500a2 2 0 0 0-2-1.500H6.500A2.500 2.500 0 0 0 4 6.500v7a2 2 0 0 0 1.500 2"/>',
+    imprimir: '<path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/>',
+    auto: '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/>', oscuro: '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
+    claro: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',
     izq: '<path d="M15 5l-7 7 7 7"/>', der: '<path d="M9 5l7 7-7 7"/>', reloj: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',
     cambio: '<path d="M4 9h14l-4-4M20 15H6l4 4"/>', cerrar: '<path d="M6 6l12 12M18 6L6 18"/>', si: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
     ojo: '<path d="M12 4l9 16H3zM12 10v4.500M12 17.200v.1"/>'
