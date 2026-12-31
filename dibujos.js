@@ -42,6 +42,8 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
     mango: () => cubos('#ffd04a', '#efa31c'),
     mandarina: () => cada([[-9, -8, -20], [9, -3, 40], [-4, 11, 160]], () => p('M-14 0Q-12-13 0-13Q12-13 14 0Q0 7-14 0Z', '#e8780f') + p('M-11-1Q-9-10 0-10Q9-10 11-1Q0 4-11-1Z', '#ffa63d')),
     contramuslo: () => filete('#e9b568', '#b97a31', '#99601f'),
+    pechuga: () => filete('#f0d09a', '#c99a5c', '#a9773c'),
+    guayaba: () => cada([[-8, -5], [10, 6]], () => c(13, '#9fbf4a') + c(11, '#f28b92') + c(5, '#f9c3b8') + cada([[0, -3], [3, 2], [-3, 2]], () => c(.9, '#c9a05a'))),
     res: () => filete('#96522f', '#66301a', '#4c2111'),
     cerdo: () => cada([[-9, -11, -15], [8, -3, 10], [-7, 5, -8], [9, 14, 14]], () => rr(32, 10, '#a8613a', 5) + `<rect x="-16" y="-5" width="32" height="6.5" rx="3" fill="#dc9a70"/>`),
     muslos: () => cada([[-3, -7, -18], [4, 12, 160]], () => rr(20, 5, '#f7efdf', 2.5).replace('x="-10"', 'x="12"') + c(4, '#f7efdf', 33, -2.5) + c(4, '#f7efdf', 33, 2.5) + p('M18 0Q8 11-7 12Q-26 11-26-1Q-24-13-7-12Q8-11 18 0Z', '#b0682a') + p('M15-2Q6 6-7 7Q-23 7-23-2Q-21-11-7-10Q7-9 15-2Z', '#d8923f')),
@@ -63,7 +65,7 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
     atun: () => monte('#b98468', '#e0b79c', '#f3d7c4', 5),
     leche: () => p('M-15-20H15L12 21Q0 25-12 21Z', '#c9d5ee') + p('M-13-11H13L11 19Q0 22-11 19Z', '#fff') + e(13, 3, '#f1f4fb', 0, -11)
   };
-  const FRUTA = ['banano', 'papaya', 'mandarina', 'mango'], PROT = ['contramuslo', 'muslos', 'res', 'molida', 'cerdo', 'tilapia', 'huevo', 'queso', 'lenteja', 'frijol', 'garbanzo', 'atun'];
+  const FRUTA = ['banano', 'papaya', 'mandarina', 'mango', 'guayaba'], PROT = ['pechuga', 'contramuslo', 'muslos', 'res', 'molida', 'cerdo', 'tilapia', 'huevo', 'queso', 'lenteja', 'frijol', 'garbanzo', 'atun'];
   const en = (k, x, y, s, h) => `<g transform="translate(${x} ${y}) scale(${s})">${COSA[k](h)}</g>`;
   const loza = (r, fondo = '#f1f4fb') => e(r + .5, r, '#0c1c4218', 3, 5) + c(r, 'var(--loza)') + c(r * .945, '#fff') + c(r * .8, fondo);
   const RANURAS = { 1: [[0, 0]], 2: [[-22, -12], [22, 14]], 3: [[-24, -20], [26, -12], [-2, 27]], 4: [[-26, -22], [25, -24], [-25, 24], [27, 22]], 5: [[-30, -18], [4, -32], [32, -4], [-18, 26], [18, 30]], 6: [[-30, -22], [4, -34], [33, -12], [-30, 18], [2, 6], [22, 30]] };
@@ -112,7 +114,7 @@ const { ilustrar, platoSimple, icono, escena, figura } = (() => {
     () => plato(['contramuslo', 'arroz', 'tomate', 'cebolla', 'aguacate']),
     () => marco(disco(c(58, '#1d4ea3', 100, 100) + c(50, '#fff', 100, 100) + `<path d="M100 100V50A50 50 0 0 1 143.300 125Z" fill="#ffc629"/>` + [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(g => `<path d="M100 56V62" stroke="#1a2038" stroke-width="3" stroke-linecap="round" transform="rotate(${g} 100 100)"/>`).join('') + l('M100 100V66M100 100L122 113', '#1a2038', 5) + c(5, '#1a2038', 100, 100))),
     () => ilustrar({ id: 'hamburguesa', ing: [['pan', 1], ['molida', 1], ['queso', 1], ['tomate', 1]] }),
-    () => plato(['huevo', 'contramuslo', 'frijol'], 'cocido', 1),
+    () => plato(['huevo', 'contramuslo', 'lenteja'], 'cocido', 1),
     () => plato(['arroz'], '', 1),
     () => ilustrar({ id: 'sopalenteja', ing: [['lenteja', 1], ['zanahoria', 1], ['papa', 1]] }),
     () => marco(disco(p('M42 118Q44 84 62 82Q72 96 90 90L122 112Q158 116 160 134V140H42Z', '#1d4ea3') + p('M40 136H162Q164 152 150 152H52Q40 152 40 136Z', '#fff') + `<path d="M40 136H162Q164 152 150 152H52Q40 152 40 136Z" fill="none" stroke="#1a2038" stroke-width="4"/>` + l('M84 100L96 90M97 108L108 98M110 116L120 107', '#fff', 5) + p('M42 118Q43 100 50 90Q62 108 60 136H42Z', '#ffc629'))),

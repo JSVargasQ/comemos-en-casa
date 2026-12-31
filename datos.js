@@ -73,7 +73,7 @@ const ESTILOS = [
     resumen: 'Los mismos platos con menos arroz, papa y arepa para los adultos.',
     reglas: ['Los adultos sirven poco más de media porción de harina', 'Los niños siguen con su porción normal', 'Si hay hambre, se repite proteína, granos o fruta'] },
   { id: 'granos', nombre: 'Más granos', tag: 'g', harina: 1,
-    resumen: 'Menos carne. Más lentejas, fríjoles, garbanzos y huevo.',
+    resumen: 'Menos carne. Más lentejas y huevo.',
     reglas: ['Varios almuerzos con granos en la semana', 'La carne deja de ser de todos los días', 'Limón o fruta con los granos ayuda a aprovechar el hierro'] },
   { id: 'economico', nombre: 'Rendir la plata', tag: 'e', harina: 1,
     resumen: 'Huevo, pollo, granos y atún. Lo que más rinde para siete.',
@@ -83,7 +83,7 @@ const ESTILOS = [
 /* ---------- Granos que se pueden quitar ----------
    La arveja es un acompañante: la receta se queda sin ella (SIN_ARVEJA).
    Los demás son el plato principal: la receta sale del menú. */
-const GRANOS = { lenteja: 'Lentejas', frijol: 'Fríjol', garbanzo: 'Garbanzo', arveja: 'Arveja' };
+const GRANOS = { lenteja: 'Lentejas', arveja: 'Arveja' };
 const SIN_ARVEJA = {
   arrozpollo: { v: 'Zanahoria y tomate', nina: 'Pollo desmechado.',
     pasos: ['Sofríe pollo picado con cebolla, ajo y color.', 'Agrega arroz, zanahoria rallada y el doble de agua.', 'Tapa a fuego bajo 20 minutos.'] },
@@ -120,13 +120,14 @@ const PRODUCTOS = {
   tomate: ['Tomate', 'g', 'plaza'], cebolla: ['Cebolla cabezona', 'g', 'plaza'],
   zanahoria: ['Zanahoria', 'g', 'plaza'], habichuela: ['Habichuela', 'g', 'plaza'],
   ahuyama: ['Ahuyama', 'g', 'plaza'],
-  arveja: ['Arveja', 'g', 'plaza'], aguacate: ['Aguacate', 'u', 'plaza'],
+  arveja: ['Arveja', 'g', 'plaza'], pepino: ['Pepino', 'g', 'plaza'], espinaca: ['Espinaca', 'g', 'plaza'], aguacate: ['Aguacate', 'u', 'plaza'],
   mazorca: ['Mazorca', 'u', 'plaza'],
   papa: ['Papa', 'g', 'plaza', 1], criolla: ['Papa criolla', 'g', 'plaza', 1],
   yuca: ['Yuca', 'g', 'plaza', 1], platano: ['Plátano maduro', 'u', 'plaza', 1],
   banano: ['Banano', 'u', 'fruta'], papaya: ['Papaya', 'g', 'fruta'],
-  mandarina: ['Mandarina o naranja', 'u', 'fruta'], mango: ['Mango', 'g', 'fruta'],
+  mandarina: ['Mandarina o naranja', 'u', 'fruta'], guayaba: ['Guayaba', 'u', 'fruta'], mango: ['Mango', 'g', 'fruta'],
   contramuslo: ['Contramuslo de pollo sin hueso', 'g', 'carnes'], muslos: ['Muslos de pollo con hueso', 'g', 'carnes'],
+  pechuga: ['Pechuga de pollo sin hueso', 'g', 'carnes'],
   res: ['Carne de res para asar', 'g', 'carnes'], molida: ['Carne molida', 'g', 'carnes'],
   cerdo: ['Lomo de cerdo', 'g', 'carnes'], tilapia: ['Filete de tilapia', 'g', 'carnes'],
   huevo: ['Huevos', 'u', 'nevera'], queso: ['Queso campesino pasteurizado', 'g', 'nevera'],
@@ -134,8 +135,8 @@ const PRODUCTOS = {
   arepa: ['Arepas', 'u', 'nevera', 1],
   arroz: ['Arroz', 'g', 'granero', 1], pasta: ['Pasta', 'g', 'granero', 1],
   avena: ['Avena en hojuelas', 'g', 'granero', 1], pan: ['Panes', 'u', 'granero', 1],
-  lenteja: ['Lentejas', 'g', 'granero'], frijol: ['Fríjol', 'g', 'granero'],
-  garbanzo: ['Garbanzos', 'g', 'granero'], atun: ['Latas de atún en agua', 'u', 'granero']
+  lenteja: ['Lentejas', 'g', 'granero'],
+  atun: ['Latas de atún en agua', 'u', 'granero']
 };
 /* Leche y fruta de los niños entre comidas, por día. Se suman al mercado. */
 const EXTRAS = { leche: 570, banano: 1, mandarina: 1 };
@@ -222,11 +223,6 @@ const RECETAS = [
     'molida:110 arroz:70 habichuela:80 zanahoria:50 tomate:60',
     'Pon el arroz. Sofríe cebolla, tomate y ajo.|Agrega la carne y dórala 8 minutos.|Echa habichuela y zanahoria picadas y tapa 10 minutos.',
     'Plato ideal para los pequeños: solo pica más la habichuela.'),
-  R('frijoles', 'a', 'Fríjoles con arroz y aguacate', 60, 'leg', 'granos', 'Aguacate, tomate y zanahoria', 'Fríjoles', 'Arroz',
-    'frijol:70 arroz:70 zanahoria:50 aguacate:0.25 tomate:80',
-    'Bota el agua del remojo. Cocina los fríjoles con zanahoria en agua limpia y olla a presión, 35 minutos. En olla de cocción lenta, hiérvelos antes 10 minutos.|Agrega hogao y deja espesar.|Sirve con arroz, tomate y aguacate.',
-    'Fríjoles y aguacate machacados.',
-    'Deja los fríjoles en remojo esta noche. Mañana bota esa agua y cocínalos en agua limpia.'),
   R('arrozpollo', 'a', 'Arroz con pollo en una olla', 35, 'e', 'pollo', 'Zanahoria, arveja y tomate', 'Pollo', 'Arroz',
     'contramuslo:130 arroz:70 zanahoria:60 arveja:40 tomate:50',
     'Sofríe pollo picado con cebolla, ajo y color.|Agrega arroz, arveja, zanahoria rallada y el doble de agua.|Tapa a fuego bajo 20 minutos.',
@@ -239,11 +235,6 @@ const RECETAS = [
     'tilapia:150 arroz:70 tomate:80 aguacate:0.25 mango:100',
     'Pon el arroz. Seca el pescado y ponle sal, ajo y limón.|Ásalo 4 minutos por lado sin moverlo.|Sirve con aguacate y tomate picados con limón. Mango de postre.',
     'Revisa con los dedos que no tenga espinas.'),
-  R('garbanzos', 'a', 'Garbanzos guisados con ahuyama', 60, 'leg', 'granos', 'Ahuyama y tomate', 'Garbanzos', 'Arroz',
-    'garbanzo:65 arroz:70 ahuyama:100 tomate:80',
-    'Bota el agua del remojo. Cocina los garbanzos en agua limpia y olla a presión, 35 minutos.|Agrega ahuyama en cubos y cocina 12 minutos, hasta que espese el guiso.|Mezcla con hogao y sirve con arroz.',
-    'Machaca los garbanzos: enteros se puede atorar.',
-    'Deja los garbanzos en remojo esta noche. Mañana bota esa agua y cocínalos en agua limpia.'),
   R('cerdo', 'a', 'Cerdo asado con arroz y mazorca', 30, 'l', 'cerdo', 'Mazorca, hogao y papaya', 'Cerdo', 'Arroz',
     'cerdo:130 arroz:70 mazorca:0.5 tomate:80 cebolla:30 papaya:100',
     'Pon el arroz y cocina la mazorca 20 minutos.|Dora el cerdo en tiras 8 minutos con ajo, sin partes rosadas.|Agrega tomate y cebolla y tapa 5 minutos. Papaya de postre.',
@@ -268,9 +259,9 @@ const RECETAS = [
     'huevo:2 arroz:70 tomate:140 cebolla:30 habichuela:60 zanahoria:40',
     'Pon el arroz. Haz bastante hogao en una sartén grande.|Abre huecos, echa los huevos y tapa 8 minutos, hasta que la yema esté firme.|Sirve con habichuela y zanahoria cocidas.',
     'Yema bien cocida y todo picado.'),
-  R('sancocho', 'a', 'Sancocho sencillo de pollo', 50, 'f', 'pollo', 'Mazorca, zanahoria y tomate', 'Pollo', 'Papa y yuca',
-    'muslos:220 papa:110 yuca:100 mazorca:0.5 zanahoria:60 tomate:60',
-    'Pon a hervir pollo, mazorca, ajo y cebolla larga, 20 minutos.|Agrega papa, yuca y zanahoria por 25 minutos más.|Termina con cilantro y tomate picado.',
+  R('sancocho', 'a', 'Sancocho sencillo de pollo', 50, 'f', 'pollo', 'Mazorca, zanahoria y tomate', 'Pollo', 'Papa',
+    'muslos:220 papa:180 mazorca:0.5 zanahoria:60 tomate:60',
+    'Pon a hervir pollo, mazorca, ajo y cebolla larga, 20 minutos.|Agrega papa y zanahoria por 25 minutos más.|Termina con cilantro y tomate picado.',
     'Desgrana y pica la mazorca, y quita los huesos.'),
   R('ajiaco', 'a', 'Ajiaco simple', 50, 'f', 'pollo', 'Mazorca y aguacate', 'Pollo', 'Papas',
     'contramuslo:140 papa:130 criolla:100 mazorca:0.5 aguacate:0.25',
@@ -307,11 +298,6 @@ const RECETAS = [
     'Saltea arveja y zanahoria rallada 5 minutos.|Agrega el arroz de ayer y caliéntalo hasta que bote vapor.|Abre un hueco, revuelve los huevos y mezcla. Banano al lado.',
     'Arvejas aplastadas y banano en trocitos.',
     'Cocina arroz de más hoy y guárdalo en la nevera antes de una hora.'),
-  R('arepafrijol', 'c', 'Arepa con fríjol y queso', 15, 'eg', 'granos', 'Tomate y aguacate', 'Fríjoles y queso', 'Arepa',
-    'arepa:1 frijol:50 queso:40 tomate:80 aguacate:0.2',
-    'Calienta y machaca fríjoles ya cocidos.|Úntalos en la arepa con queso y tapa 2 minutos.|Pon encima tomate y aguacate.',
-    'Es blandito: solo córtala en trozos.',
-    'Ten fríjoles ya cocidos: usa los que sobraron, o déjalos en remojo esta noche y cocínalos mañana temprano.'),
   R('carnecriolla', 'c', 'Carne en tiras con papa criolla', 20, 'l', 'res', 'Tomate, cebolla y aguacate', 'Carne de res', 'Papa criolla',
     'res:100 criolla:130 tomate:90 cebolla:30 aguacate:0.2',
     'Cocina las papas criollas 12 minutos.|Saltea la carne en tiras 4 minutos.|Agrega tomate y cebolla 3 minutos. Aguacate al lado.',
@@ -336,11 +322,6 @@ const RECETAS = [
     'platano:0.5 queso:80 tomate:80 cebolla:20 papaya:100',
     'Asa los maduros en sartén tapada u horno.|Ábrelos y rellénalos de queso y hogao.|Sirve con papaya de postre.',
     'Maduro blando en trozos y queso en tajada muy delgada.'),
-  R('ensgarbanzo', 'c', 'Garbanzos en hogao con huevo', 15, 'lg', 'granos', 'Hogao y aguacate', 'Garbanzo y huevo', 'Medio pan',
-    'garbanzo:40 huevo:1 tomate:110 cebolla:30 aguacate:0.2 pan:0.5',
-    'Haz un hogao de tomate y cebolla, 5 minutos.|Agrega garbanzos ya cocidos y caliéntalos hasta que boten vapor.|Sirve con huevo cocido, aguacate y medio pan.',
-    'Garbanzos bien machacados con huevo, nunca enteros.',
-    'Deja garbanzos en remojo esta noche y cocínalos mañana temprano en agua limpia, o usa cocidos.'),
 
   /* Agregados con la revisión de nutrición */
   R('arepaleche', 'd', 'Arepa con huevo, leche y papaya', 12, 'leg', 'huevo', 'Papaya', 'Huevo y leche', 'Arepa',
@@ -364,6 +345,28 @@ const RECETAS = [
     'Cocina la papa en cubitos, 10 minutos.|Calienta las lentejas ya cocidas con hogao hasta que boten vapor.|Sirve con huevo cocido y limón. Mandarina de postre.',
     'Lentejas y papa machacadas con huevo.',
     'Cocina las lentejas hoy y guárdalas en la nevera.'),
+
+  /* Pechuga, pepino, espinaca, guayaba y yuca frita */
+  R('arepaguayaba', 'd', 'Arepa con queso y guayaba', 10, 'e', 'queso', 'Guayaba', 'Queso campesino', 'Arepa',
+    'arepa:1 queso:50 guayaba:1',
+    'Asa las arepas por los dos lados.|Pon el queso encima y tapa un minuto.|Sirve con la guayaba en tajadas.',
+    'Guayaba sin las semillas duras y en trocitos. Queso en tajada delgada.'),
+  R('tortiespinaca', 'd', 'Tortilla de espinaca y queso', 12, 'l', 'huevo', 'Espinaca y mandarina', 'Huevo y queso', 'Media arepa',
+    'huevo:1.5 espinaca:40 queso:30 arepa:0.5 mandarina:1',
+    'Saltea la espinaca picada 2 minutos.|Agrega huevos batidos y queso, y tapa.|Voltea y sirve con media arepa y la mandarina.',
+    'En cuadritos, con la mandarina sin pepas ni pellejo.'),
+  R('pechugapepino', 'a', 'Pechuga a la plancha con arroz y pepino', 25, 'l', 'pollo', 'Pepino y tomate', 'Pechuga', 'Arroz',
+    'pechuga:130 arroz:70 pepino:80 tomate:80',
+    'Pon el arroz. Adoba la pechuga en filetes delgados con ajo y limón.|Ásala 5 minutos por lado, sin partes rosadas y sin pasarte para que no se seque.|Pica pepino y tomate, y aliña con limón.',
+    'Pollo desmechado y pepino sin cáscara, rallado o en tiritas muy delgadas.'),
+  R('pastaespinaca', 'c', 'Pasta con pechuga y espinaca', 25, '', 'pollo', 'Espinaca y tomate', 'Pechuga', 'Pasta',
+    'pechuga:110 pasta:60 espinaca:50 tomate:100 cebolla:20',
+    'Cocina la pasta.|Dora la pechuga en cubos 8 minutos, sin partes rosadas.|Agrega tomate, cebolla y espinaca, y tapa 5 minutos. Mezcla con la pasta.',
+    'Pollo, espinaca y pasta bien picados.'),
+  R('yucafrita', 'c', 'Yuca frita con carne', 40, 'r', 'res', 'Hogao y pepino', 'Carne de res', 'Yuca frita',
+    'yuca:160 res:110 tomate:80 cebolla:30 pepino:60',
+    'Cocina la yuca pelada en agua con sal hasta que ablande, 20 minutos. Quítale la fibra del centro.|Sécala muy bien y fríela en poco aceite hasta que dore. Un adulto cuida la sartén.|Saltea la carne en tiras, agrega hogao y sirve con pepino.',
+    'Yuca sin la fibra y por dentro blanda, sin la costra dura. Carne muy picada.'),
 
   /* Comida rápida hecha en casa: una por semana, los viernes (r) */
   R('hamburguesa', 'c', 'Hamburguesa de la casa', 25, 'r', 'res', 'Tomate, cebolla y mango', 'Carne y queso', 'Pan',
@@ -394,9 +397,9 @@ const DIBUJOS = {
   maduro: { h: 'revuelto' }, arrozpollo: { f: 'revuelto' }, atunarroz: { f: 'revuelto' }, pastacarne: { f: 'revuelto' },
   sancocho: { f: 'sopa', l: '#ecd17c' }, ajiaco: { f: 'sopa', l: '#ebcb58' }, arepapollo: { f: 'encima' },
   tortipapa: { h: 'tortilla' }, ahuyama: { f: 'sopa', l: '#ee9430', h: 'cocido', crema: 1 }, huevoesp: { h: 'revuelto' },
-  sopapollo: { f: 'sopa', l: '#f0cf72' }, arrozhuevo: { f: 'revuelto', h: 'revuelto' }, arepafrijol: { f: 'encima' },
+  sopapollo: { f: 'sopa', l: '#f0cf72' }, arrozhuevo: { f: 'revuelto', h: 'revuelto' }, arepaguayaba: { f: 'encima' }, tortiespinaca: { h: 'tortilla' },
   sandatun: { f: 'encima' }, sopalenteja: { f: 'sopa', l: '#a5632f' }, pastatun: { f: 'revuelto' },
-  ensgarbanzo: { h: 'cocido' }, tilapiaarepa: { f: 'encima' }, ensalenteja: { h: 'cocido' },
+  tilapiaarepa: { f: 'encima' }, ensalenteja: { h: 'cocido' },
   hamburguesa: { f: 'encima' }, arepizza: { f: 'encima' }
 };
 

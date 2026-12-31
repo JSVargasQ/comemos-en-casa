@@ -22,7 +22,7 @@ const PASOS_GUIA = [
   { t: 'Una sola harina', que: 'Arroz, papa, plátano, pan o arepa: escojan una por plato.', por: 'Se come lo mismo de siempre, en menor cantidad.',
     ideas: ['Preguntar antes de cocinar: ¿hoy arroz o papa?', 'Si hay sopa con papa, no hace falta arroz.', 'Llenar ese espacio con más guiso, granos o aguacate.'],
     cuesta: 'Dejen las dos, pero la mitad de cada una.', ninos: 'Esta regla es para los adultos. Ellos comen su harina completa.' },
-  { t: 'Sopa o granos para llenar', que: 'Empiecen con un pocillo de sopa, o pongan lentejas, fríjoles o garbanzos.', por: 'Tienen agua y fibra, que son lo que más llena.',
+  { t: 'Sopa o granos para llenar', que: 'Empiecen con un pocillo de sopa, o pongan lentejas.', por: 'Tienen agua y fibra, que son lo que más llena.',
     ideas: ['Hacer una olla de sopa y guardar para dos días en la nevera.', 'Poner los granos en remojo desde la noche.', 'Aplastar parte de la ahuyama o los granos: queda espesa sin crema.'],
     cuesta: 'Si los granos caen pesados, empiecen con media porción y aumenten poco a poco.', ninos: 'Granos bien aplastados para los pequeños.' },
   { t: 'Caminar después de comer', que: 'Entre 10 y 15 minutos, juntos, después del almuerzo o la comida.', por: 'Suma movimiento y corta las ganas de picar.',

@@ -10,7 +10,7 @@ const cuerpoFamilia = () => {
     <div class="reto"><h2>El cambio de esta semana</h2><h3>${PASOS_GUIA[n].t}</h3><p>${PASOS_GUIA[n].que}</p><button class="enlace" data-a="ir" data-v="guia">Ver la guía</button></div></div></section>
     <section class="band"><h2 class="gran">Lo que no queremos comer</h2><p>Toca un grano para quitarlo del menú y del mercado.</p>
     <div class="chips" style="flex-wrap:wrap">${Object.entries(GRANOS).map(([k, t]) => `<button data-a="grano" data-v="${k}" aria-pressed="${S.sin.includes(k)}">${S.sin.includes(k) ? 'Sin ' + t.toLowerCase() : t}</button>`).join('')}</div>
-    ${e.id === 'granos' && ['lenteja', 'frijol', 'garbanzo'].every(g => S.sin.includes(g)) ? '<p class="nota">El estilo "Más granos" no tiene efecto sin lentejas, fríjol ni garbanzo. Escoge otro.</p>' : ''}</section>
+    ${e.id === 'granos' && S.sin.includes('lenteja') ? '<p class="nota">El estilo "Más granos" no tiene efecto sin lentejas. Escoge otro.</p>' : ''}</section>
     <section class="band suave"><h2 class="gran">Una olla, siete platos</h2><p>Se cocina lo mismo para todos. Cambia cuánto se sirve y cómo se corta.</p>
     <div class="familia">${FAMILIA.map(p => `<article><div class="quien"><span class="tam">${platoSimple(p.ayuno && poca(), Math.round(92 * Math.sqrt(p.porcion)))}</span><div><h3>${p.nombre}</h3><small>${p.grupo}</small></div></div><p>${p.plato}</p>
       ${p.cuidado ? `<p class="cuidado">${icono('ojo')}<span>${p.cuidado}</span></p>` : ''}${p.ayuno ? llaveAyuno(p) : ''}
@@ -33,7 +33,7 @@ Object.assign(A, {
       /* los cambios a mano de días futuros con ese grano se descartan */
       for (const k in S.cambios) {
         const [lun, d] = k.split('|'), [a, me, di] = lun.split('-');
-        if (mas(new Date(+a, me - 1, +di), +d) > hoy() && excluida(receta(S.cambios[k]))) delete S.cambios[k];
+        if (mas(new Date(+a, me - 1, +di), +d) > hoy() && receta(S.cambios[k]) && excluida(receta(S.cambios[k]))) delete S.cambios[k];
       }
     });
   },

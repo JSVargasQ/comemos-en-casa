@@ -71,7 +71,7 @@ const menuDe = f => menuSemana(lunes(f))[nDia(f)];
 
 /* ---------- Cantidades ---------- */
 const comen = m => FAMILIA.filter(p => !(m === 'd' && p.ayuno && S.ayuno[p.id]));
-const PROTEINA = ['contramuslo', 'muslos', 'res', 'molida', 'cerdo', 'tilapia', 'atun', 'huevo', 'queso', 'yogur', 'lenteja', 'frijol', 'garbanzo'];
+const PROTEINA = ['pechuga', 'contramuslo', 'muslos', 'res', 'molida', 'cerdo', 'tilapia', 'atun', 'huevo', 'queso', 'yogur', 'lenteja', 'frijol', 'garbanzo'];
 const porciones = (m, k) => comen(m).reduce((t, p) => t + p.porcion * (PRODUCTOS[k][3] && p.ayuno ? estilo().harina : PROTEINA.includes(k) ? p.proteina || 1 : 1), 0);
 const cantidades = (r, m) => r.ing.map(([k, q]) => [k, q * porciones(m, k)]);
 /* Qué apartar hoy para el almuerzo que se lleva mañana: lo que mejor se guarda y recalienta */

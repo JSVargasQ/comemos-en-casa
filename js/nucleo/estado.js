@@ -6,7 +6,7 @@ const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', '
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const COMIDAS = { d: 'Desayuno', a: 'Almuerzo', c: 'Comida' };
 const PAGINAS = { hoy: 'Hoy', semana: 'Semana', mercado: 'Mercado', recetas: 'Recetas', guia: 'Guía', familia: 'Familia' };
-const FRUTAS = ['banano', 'papaya', 'mandarina', 'mango'];
+const FRUTAS = ['banano', 'papaya', 'mandarina', 'mango', 'guayaba'];
 const lleva = (r, ...ks) => r.ing.some(i => ks.includes(i[0]));
 
 /* Cada página agrega su vista a P y sus acciones (data-a) a A */
