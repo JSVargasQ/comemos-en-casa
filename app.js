@@ -10,10 +10,8 @@ const receta = id => RECETAS.find(r => r.id === id);
 const lleva = (r, ...ks) => r.ing.some(i => ks.includes(i[0]));
 
 /* ---------- Lo que se recuerda en este navegador ---------- */
-const CLAVE = 'comemos-en-casa';
-let S = { estilo: 'casero', ayuno: {}, cambios: {}, vuelta: {}, compras: {}, inicio: 0, repes: [], dias: {}, quien: 'entrena' };
-try { S = Object.assign(S, JSON.parse(localStorage.getItem(CLAVE)) || {}); } catch (e) { /* empieza de cero */ }
-const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { /* sigue sin guardar */ } };
+const S = ALMACEN.cargar({ estilo: 'casero', ayuno: {}, cambios: {}, vuelta: {}, compras: {}, inicio: 0, repes: [], dias: {}, quien: 'entrena' });
+const guardar = () => ALMACEN.guardar(S);
 const estilo = () => ESTILOS.find(e => e.id === S.estilo) || ESTILOS[0];
 
 /* ---------- Fechas ---------- */
@@ -69,9 +67,20 @@ function armar(semilla, est) {
   return { menu, falta };
 }
 const memo = {};
+/* El menú de una semana se guarda la primera vez: agregar o cambiar recetas no mueve lo ya armado */
 function base(lun) {
-  const k = `${clave(lun)}|${S.vuelta[clave(lun)] || 0}`, mk = k + S.estilo;
-  if (!memo[mk]) { let mejor; for (let i = 0; i < 24; i++) { const x = armar(`${k}|${i}`, estilo()); if (!mejor || x.falta < mejor.falta) mejor = x; } memo[mk] = mejor.menu; }
+  const k = `${clave(lun)}|${S.vuelta[clave(lun)] || 0}`, mk = `${k}|${S.estilo}`;
+  if (!memo[mk]) {
+    const fijo = S.menus[mk], sirve = fijo && fijo.every(d => Object.keys(COMIDAS).every(m => receta(d[m])));
+    if (sirve) memo[mk] = fijo.map(d => { const o = {}; for (const m in COMIDAS) o[m] = receta(d[m]); return o; });
+    else {
+      let mejor; for (let i = 0; i < 24; i++) { const x = armar(`${k}|${i}`, estilo()); if (!mejor || x.falta < mejor.falta) mejor = x; }
+      /* si se quitó una receta, solo se reemplaza ese plato */
+      memo[mk] = mejor.menu.map((dia, n) => { const o = {}; for (const m in COMIDAS) o[m] = (fijo && receta(fijo[n][m])) || dia[m]; return o; });
+      S.menus[mk] = memo[mk].map(d => { const o = {}; for (const m in COMIDAS) o[m] = d[m].id; return o; });
+      guardar();
+    }
+  }
   return memo[mk];
 }
 const menuSemana = lun => base(lun).map((dia, d) => { const o = {}; for (const m in COMIDAS) o[m] = receta(S.cambios[`${clave(lun)}|${d}|${m}`]) || dia[m]; return o; });
